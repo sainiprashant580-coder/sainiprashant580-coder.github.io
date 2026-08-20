@@ -1,0 +1,925 @@
+/* ===========================
+   Google Font
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fa;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   Section
+=========================== */
+
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #0d6efd;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: #0d6efd;
+    display: block;
+    margin: 12px auto;
+    border-radius: 20px;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar {
+    transition: .4s;
+    padding: 18px 0;
+    background: rgba(0,0,0,.2);
+    backdrop-filter: blur(12px);
+}
+
+.navbar.scrolled {
+    background: #0d6efd;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.navbar-brand {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 18px;
+    transition: .3s;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #ffd43b !important;
+}
+
+/* ===========================
+   Hero
+=========================== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(rgba(13,110,253,.85),
+        rgba(0,0,0,.75)),
+        url("../images/hero-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+.hero h4 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero h3 {
+    color: #ffd43b;
+    min-height: 50px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.profile-img {
+    width: 380px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    transition: .4s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn {
+    border-radius: 40px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: .35s;
+}
+
+.btn-primary {
+    background: #0d6efd;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(13,110,253,.4);
+}
+
+.btn-outline-light:hover {
+    color: #0d6efd;
+}
+
+/* ===========================
+   About
+=========================== */
+
+#about img {
+    border-radius: 20px;
+    transition: .4s;
+}
+
+#about img:hover {
+    transform: scale(1.03);
+}
+
+#about h3 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+#about p {
+    line-height: 1.8;
+    color: #555;
+}
+
+#about h6 {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.skill-card,
+.project-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .35s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+
+/* ===========================
+   Progress Bars
+=========================== */
+
+.progress {
+    height: 12px;
+    border-radius: 30px;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    background: #0d6efd;
+    font-weight: 600;
+}
+
+/* Custom widths */
+
+.w-70 {
+    width: 70%;
+}
+
+.w-75 {
+    width: 75%;
+}
+
+.w-85 {
+    width: 85%;
+}
+
+.w-90 {
+    width: 90%;
+}
+/*==================================
+      EDUCATION TIMELINE
+===================================*/
+
+.timeline {
+    position: relative;
+    margin: 50px auto;
+    max-width: 900px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    background: #0d6efd;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    width: 45%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+    margin-bottom: 40px;
+    position: relative;
+    transition: .4s;
+}
+
+.timeline-item:hover {
+    transform: translateY(-8px);
+}
+
+.timeline-item:nth-child(odd) {
+    margin-left: 0;
+}
+
+.timeline-item:nth-child(even) {
+    margin-left: auto;
+}
+
+.timeline-item::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #0d6efd;
+    border-radius: 50%;
+    top: 30px;
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -40px;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -40px;
+}
+
+.timeline h4 {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.timeline p {
+    margin: 8px 0;
+}
+
+.timeline small {
+    color: gray;
+}
+
+/*==================================
+          SKILLS
+===================================*/
+
+#skills {
+    background: #f5f8ff;
+}
+
+#skills h5 {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.skill-card {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.skill-card:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+/*==================================
+          PROJECTS
+===================================*/
+
+#projects {
+    background: white;
+}
+
+.project-card {
+    height: 100%;
+    text-align: center;
+    padding: 35px;
+}
+
+.project-card h4 {
+    color: #0d6efd;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.project-card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.project-card:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+.project-card:hover h4,
+.project-card:hover p {
+    color: white;
+}
+
+/*==================================
+      LEARNING JOURNEY
+===================================*/
+
+#journey {
+    background: #f8f9fa;
+}
+
+.journey-list {
+    max-width: 700px;
+    margin: auto;
+    list-style: none;
+}
+
+.journey-list li {
+    background: white;
+    padding: 18px 25px;
+    margin: 15px 0;
+    border-left: 5px solid #0d6efd;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    transition: .4s;
+    font-size: 18px;
+}
+
+.journey-list li:hover {
+    transform: translateX(12px);
+    background: #0d6efd;
+    color: white;
+}
+
+/*==================================
+      CONTACT SECTION
+===================================*/
+
+#contact {
+    background: white;
+}
+
+#contact h4 {
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+#contact p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.form-control {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
+}
+
+textarea {
+    resize: none;
+}
+
+/*==================================
+          FOOTER
+===================================*/
+
+footer {
+    background: #111827;
+    color: white;
+    padding: 30px 0;
+}
+
+footer p {
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/*==================================
+      BACK TO TOP BUTTON
+===================================*/
+
+#topBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #0d6efd;
+    color: white;
+
+    display: none;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    z-index: 999;
+}
+
+#topBtn:hover {
+    transform: scale(1.1);
+}
+
+/*==================================
+        SCROLLBAR
+===================================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eee;
+}
+/*==================================
+        ANIMATIONS
+==================================*/
+
+.fade-up {
+    animation: fadeUp .8s ease;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+
+}
+
+.profile-img {
+    animation: float 5s ease-in-out infinite;
+}
+
+.project-card,
+.skill-card,
+.timeline-item {
+    transition: .4s;
+}
+
+/*==================================
+        SOCIAL ICONS
+==================================*/
+
+.social-icons {
+
+    margin-top: 30px;
+
+}
+
+.social-icons a {
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    margin-right: 10px;
+
+    border-radius: 50%;
+
+    background: #0d6efd;
+
+    color: white;
+
+    font-size: 22px;
+
+    transition: .4s;
+
+    text-decoration: none;
+
+}
+
+.social-icons a:hover {
+
+    background: #212529;
+
+    transform: translateY(-8px) rotate(360deg);
+
+}
+
+/*==================================
+        DARK MODE
+==================================*/
+
+body.dark {
+
+    background: #111827;
+    color: white;
+
+}
+
+body.dark section {
+
+    background: #111827;
+
+}
+
+body.dark .navbar {
+
+    background: rgba(17,24,39,.95);
+
+}
+
+body.dark .section-title h2 {
+
+    color: white;
+
+}
+
+body.dark .section-title h2::after {
+
+    background: #0d6efd;
+
+}
+
+body.dark .project-card,
+body.dark .skill-card,
+body.dark .timeline-item,
+body.dark .journey-list li {
+
+    background: #1f2937;
+    color: white;
+
+}
+
+body.dark p,
+body.dark h6,
+body.dark small {
+
+    color: #ddd;
+
+}
+
+body.dark .form-control {
+
+    background: #1f2937;
+    color: white;
+    border: 1px solid #444;
+
+}
+
+body.dark .form-control::placeholder {
+
+    color: #aaa;
+
+}
+
+body.dark footer {
+
+    background: #000;
+
+}
+
+/*==================================
+        HOVER EFFECTS
+==================================*/
+
+.project-card:hover {
+
+    transform: translateY(-15px);
+
+}
+
+.skill-card:hover {
+
+    transform: scale(1.05);
+
+}
+
+.timeline-item:hover {
+
+    box-shadow: 0 20px 45px rgba(13,110,253,.3);
+
+}
+
+.journey-list li:hover {
+
+    box-shadow: 0 12px 30px rgba(13,110,253,.25);
+
+}
+
+.btn:hover {
+
+    letter-spacing: .5px;
+
+}
+
+/*==================================
+        MOBILE
+==================================*/
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+padding-top:120px;
+
+}
+
+.hero h1{
+
+font-size:48px;
+
+}
+
+.profile-img{
+
+width:300px;
+height:300px;
+margin-top:50px;
+
+}
+
+.timeline::before{
+
+left:20px;
+
+}
+
+.timeline-item{
+
+width:100%;
+margin-left:45px !important;
+
+}
+
+.timeline-item::after{
+
+left:-34px !important;
+
+}
+
+}
+
+/*==================================
+        TABLET
+==================================*/
+
+@media(max-width:768px){
+
+section{
+
+padding:80px 0;
+
+}
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+.hero h3{
+
+font-size:25px;
+
+}
+
+.section-title h2{
+
+font-size:34px;
+
+}
+
+.profile-img{
+
+width:250px;
+height:250px;
+
+}
+
+}
+
+/*==================================
+        MOBILE
+==================================*/
+
+@media(max-width:576px){
+
+.hero h1{
+
+font-size:32px;
+
+}
+
+.hero h4{
+
+font-size:20px;
+
+}
+
+.hero p{
+
+font-size:16px;
+
+}
+
+.btn{
+
+display:block;
+margin-bottom:15px;
+width:100%;
+
+}
+
+.navbar-brand{
+
+font-size:22px;
+
+}
+
+.profile-img{
+
+width:220px;
+height:220px;
+
+}
+
+.project-card{
+
+margin-bottom:20px;
+
+}
+
+.skill-card{
+
+font-size:16px;
+
+}
+
+.timeline-item{
+
+padding:15px;
+
+}
+
+}
+
+/*==================================
+        LARGE SCREENS
+==================================*/
+
+@media(min-width:1400px){
+
+.container{
+
+max-width:1320px;
+
+}
+
+.hero h1{
+
+font-size:72px;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+}
+
+}
+
+/*==================================
+        GLASS EFFECT
+==================================*/
+
+.project-card,
+.skill-card,
+.timeline-item{
+
+backdrop-filter:blur(12px);
+
+}
+
+/*==================================
+        IMAGE EFFECT
+==================================*/
+
+img{
+
+max-width:100%;
+
+}
+
+img:hover{
+
+transition:.4s;
+
+}
+
+/*==================================
+        SELECTION COLOR
+==================================*/
+
+::selection{
+
+background:#0d6efd;
+color:white;
+
+}
+
+/*==================================
+        END
+==================================*/
