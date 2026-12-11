@@ -1,304 +1,207 @@
-/*=========================================
-        AOS Animation
-=========================================*/
 
-AOS.init({
-    duration: 1000,
-    once: true
-});
+document.addEventListener("DOMContentLoaded", function () {
 
-/*=========================================
-        Typing Effect
-=========================================*/
+    // =====================================
+    // 1. AUTOMATIC FOOTER YEAR
+    // =====================================
 
-const words = [
-    "Aspiring Data Analyst",
-    "Python Learner",
-    "SQL Enthusiast",
-    "Frontend Developer",
-    "Problem Solver"
-];
+    const yearElement = document.getElementById("year");
 
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
-const typing = document.getElementById("typing");
 
-function typeEffect() {
+    // =====================================
+    // 2. TYPING ANIMATION
+    // =====================================
 
-    const current = words[wordIndex];
+    const typingElement = document.getElementById("typingText");
 
-    if (!isDeleting) {
+    if (typingElement) {
 
-        typing.textContent = current.substring(0, charIndex++);
+        const words = [
+            "Aspiring Data Analyst",
+            "Excel Enthusiast",
+            "SQL Learner",
+            "Power BI Learner",
+            "Python Programmer"
+        ];
 
-        if (charIndex > current.length) {
+        let wordIndex = 0;
+        let characterIndex = 0;
+        let deleting = false;
 
-            isDeleting = true;
+        function typeEffect() {
 
-            setTimeout(typeEffect, 1200);
+            const currentWord = words[wordIndex];
 
-            return;
-        }
+            if (!deleting) {
 
-    } else {
+                typingElement.textContent =
+                    currentWord.substring(0, characterIndex + 1);
 
-        typing.textContent = current.substring(0, charIndex--);
+                characterIndex++;
 
-        if (charIndex < 0) {
+                if (characterIndex === currentWord.length) {
 
-            isDeleting = false;
+                    deleting = true;
 
-            wordIndex++;
+                    setTimeout(typeEffect, 1500);
+                    return;
+                }
 
-            if (wordIndex >= words.length) {
+            } else {
 
-                wordIndex = 0;
+                typingElement.textContent =
+                    currentWord.substring(0, characterIndex - 1);
 
+                characterIndex--;
+
+                if (characterIndex === 0) {
+
+                    deleting = false;
+
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
             }
 
+            const typingSpeed = deleting ? 45 : 85;
+
+            setTimeout(typeEffect, typingSpeed);
         }
 
+        typeEffect();
     }
 
-    setTimeout(typeEffect, isDeleting ? 60 : 120);
 
-}
+    // =====================================
+    // 3. NAVBAR SCROLL EFFECT
+    // =====================================
 
-typeEffect();
+    const navbar = document.getElementById("siteNav");
 
-/*=========================================
-        Sticky Navbar
-=========================================*/
+    function handleNavbarScroll() {
 
-const navbar = document.querySelector(".navbar");
+        if (!navbar) return;
 
-window.addEventListener("scroll", function () {
-
-    if (window.scrollY > 50) {
-
-        navbar.classList.add("scrolled");
-
-    } else {
-
-        navbar.classList.remove("scrolled");
-
-    }
-
-});
-
-/*=========================================
-        Back To Top Button
-=========================================*/
-
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 300) {
-
-        topBtn.style.display = "block";
-
-    } else {
-
-        topBtn.style.display = "none";
-
-    }
-
-});
-
-topBtn.addEventListener("click", () => {
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
-});
-
-/*=========================================
-        Active Navbar Link
-=========================================*/
-
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-link");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-
-        if (scrollY >= sectionTop) {
-
-            current = section.getAttribute("id");
-
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
         }
+    }
 
-    });
+    window.addEventListener("scroll", handleNavbarScroll);
 
-    navLinks.forEach(link => {
+    handleNavbarScroll();
 
-        link.classList.remove("active");
 
-        if (link.getAttribute("href") == "#" + current) {
+    // =====================================
+    // 4. BACK TO TOP BUTTON
+    // =====================================
 
-            link.classList.add("active");
+    const backToTop = document.getElementById("backToTop");
 
+    function handleBackToTopVisibility() {
+
+        if (!backToTop) return;
+
+        if (window.scrollY > 400) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
         }
+    }
 
-    });
+    window.addEventListener("scroll", handleBackToTopVisibility);
 
-});
+    handleBackToTopVisibility();
 
-/*=========================================
-        Smooth Scroll
-=========================================*/
+    if (backToTop) {
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        backToTop.addEventListener("click", function () {
 
-    anchor.addEventListener("click", function (e) {
-
-        e.preventDefault();
-
-        document.querySelector(this.getAttribute("href"))
-            .scrollIntoView({
-
+            window.scrollTo({
+                top: 0,
                 behavior: "smooth"
+            });
+
+        });
+    }
+
+
+    // =====================================
+    // 5. MOBILE NAVBAR AUTO CLOSE
+    // =====================================
+
+    const navMenu = document.getElementById("navMenu");
+
+    const navLinks = document.querySelectorAll(
+        "#navMenu .nav-link"
+    );
+
+    if (navMenu && typeof bootstrap !== "undefined") {
+
+        const collapseInstance =
+            bootstrap.Collapse.getOrCreateInstance(navMenu, {
+                toggle: false
+            });
+
+        navLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                if (window.innerWidth < 992) {
+                    collapseInstance.hide();
+                }
 
             });
 
-    });
-
-});
-
-/*=========================================
-        Dark Mode
-=========================================*/
-
-const darkButton = document.createElement("button");
-
-darkButton.innerHTML = "🌙";
-
-darkButton.id = "darkBtn";
-
-document.body.appendChild(darkButton);
-
-darkButton.style.position = "fixed";
-darkButton.style.bottom = "90px";
-darkButton.style.right = "20px";
-darkButton.style.width = "50px";
-darkButton.style.height = "50px";
-darkButton.style.borderRadius = "50%";
-darkButton.style.border = "none";
-darkButton.style.background = "#0d6efd";
-darkButton.style.color = "white";
-darkButton.style.cursor = "pointer";
-darkButton.style.zIndex = "999";
-
-darkButton.addEventListener("click", () => {
-
-    document.body.classList.toggle("dark");
-
-    if (document.body.classList.contains("dark")) {
-
-        darkButton.innerHTML = "☀️";
-
-    } else {
-
-        darkButton.innerHTML = "🌙";
-
+        });
     }
 
-});
 
-/*=========================================
-        Skill Animation
-=========================================*/
+    // =====================================
+    // 6. SMOOTH SCROLL FOR INTERNAL LINKS
+    // =====================================
 
-const progressBars = document.querySelectorAll(".progress-bar");
+    const internalLinks = document.querySelectorAll(
+        'a[href^="#"]'
+    );
 
-const observer = new IntersectionObserver(entries => {
+    internalLinks.forEach(function (link) {
 
-    entries.forEach(entry => {
+        link.addEventListener("click", function (event) {
 
-        if (entry.isIntersecting) {
+            const targetId = this.getAttribute("href");
 
-            entry.target.style.width = entry.target.classList.contains("w-90") ? "90%" :
-                entry.target.classList.contains("w-85") ? "85%" :
-                entry.target.classList.contains("w-75") ? "75%" :
-                "70%";
+            if (!targetId || targetId === "#") return;
 
-        }
+            const targetElement = document.querySelector(targetId);
 
-    });
+            if (targetElement) {
 
-});
+                event.preventDefault();
 
-progressBars.forEach(bar => {
+                targetElement.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
-    bar.style.width = "0";
+            }
 
-    observer.observe(bar);
-
-});
-
-/*=========================================
-        Project Hover Animation
-=========================================*/
-
-const cards = document.querySelectorAll(".project-card");
-
-cards.forEach(card => {
-
-    card.addEventListener("mouseenter", () => {
-
-        card.style.transform = "translateY(-15px) rotate(1deg)";
+        });
 
     });
 
-    card.addEventListener("mouseleave", () => {
 
-        card.style.transform = "translateY(0) rotate(0deg)";
+    // =====================================
+    // 7. CONSOLE MESSAGE
+    // =====================================
 
-    });
-
-});
-
-/*=========================================
-        Contact Form
-=========================================*/
-
-const form = document.querySelector("form");
-
-form.addEventListener("submit", function (e) {
-
-    e.preventDefault();
-
-    alert("Thank you! Your message has been received.");
-
-    form.reset();
+    console.log(
+        "Welcome to Prashant Saini's Data Analyst Portfolio!"
+    );
 
 });
-
-/*=========================================
-        Current Year
-=========================================*/
-
-const footer = document.querySelector("footer p");
-
-footer.innerHTML =
-`© ${new Date().getFullYear()} Prashant Saini | Aspiring Data Analyst`;
-
-/*=========================================
-        Console Welcome
-=========================================*/
-
-console.log("%cWelcome to Prashant Saini's Portfolio!",
-"color:#0d6efd;font-size:18px;font-weight:bold;");
