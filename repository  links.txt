@@ -1,0 +1,10 @@
+https://github.com/sainiprashant580-coder/retail-sales-analysis-excel.git
+https://github.com/sainiprashant580-coder/hr-analytics-excel.git
+https://github.com/sainiprashant580-coder/executive-sales-dashboard-powerbi.git
+https://github.com/sainiprashant580-coder/ecommerce-analytics-powerbi.git
+https://github.com/sainiprashant580-coder/customer-churn-dashboard-powerbi.git
+https://github.com/sainiprashant580-coder/financial-performance-powerbi.git
+https://github.com/sainiprashant580-coder/ecommerce-management-mysql.git
+https://github.com/sainiprashant580-coder/employee-management-mysql.git
+https://github.com/sainiprashant580-coder/customer-behaviour-analysis-pandas.git
+https://github.com/sainiprashant580-coder/superstore-analysis-pandas.git

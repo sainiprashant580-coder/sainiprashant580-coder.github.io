@@ -44,9 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 characterIndex++;
 
                 if (characterIndex === currentWord.length) {
-
                     deleting = true;
-
                     setTimeout(typeEffect, 1500);
                     return;
                 }
@@ -59,9 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 characterIndex--;
 
                 if (characterIndex === 0) {
-
                     deleting = false;
-
                     wordIndex = (wordIndex + 1) % words.length;
                 }
             }
@@ -93,7 +89,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     window.addEventListener("scroll", handleNavbarScroll);
-
     handleNavbarScroll();
 
 
@@ -115,7 +110,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     window.addEventListener("scroll", handleBackToTopVisibility);
-
     handleBackToTopVisibility();
 
     if (backToTop) {
@@ -163,7 +157,70 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 6. SMOOTH SCROLL FOR INTERNAL LINKS
+    // 6. PROJECT CATEGORY FILTERS
+    // =====================================
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectItems = document.querySelectorAll(".project-item");
+
+    function filterProjects(selectedFilter) {
+
+        projectItems.forEach(function (item) {
+
+            const category = item.getAttribute("data-category");
+
+            if (
+                selectedFilter === "all" ||
+                category === selectedFilter
+            ) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+
+        });
+    }
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const selectedFilter = button.getAttribute("data-filter");
+
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            filterProjects(selectedFilter);
+
+        });
+
+    });
+
+
+    // =====================================
+    // 7. FUTURE REPOSITORY LINKS
+    // =====================================
+
+    const futureRepoLinks = document.querySelectorAll(
+        "#numpy-repo-link, #employee-python-repo-link, #restaurant-python-repo-link"
+    );
+
+    futureRepoLinks.forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+        });
+
+    });
+
+
+    // =====================================
+    // 8. SMOOTH SCROLL FOR INTERNAL LINKS
     // =====================================
 
     const internalLinks = document.querySelectorAll(
@@ -176,7 +233,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const targetId = this.getAttribute("href");
 
-            if (!targetId || targetId === "#") return;
+            if (!targetId || targetId === "#") {
+                event.preventDefault();
+                return;
+            }
 
             const targetElement = document.querySelector(targetId);
 
@@ -197,7 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 7. CONSOLE MESSAGE
+    // 9. CONSOLE MESSAGE
     // =====================================
 
     console.log(
