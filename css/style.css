@@ -1201,3 +1201,17 @@ footer a {
         letter-spacing: -1px;
     }
 }
+
+   /* ShopSphere project image fix */
+    .project-visual img.project-preview-image {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    display: block !important;
+    margin: 0 auto !important;
+    padding: 5px;
+    box-sizing: border-box;
+
+}
